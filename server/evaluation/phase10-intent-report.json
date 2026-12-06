@@ -1,0 +1,1406 @@
+{
+  "generatedAt": "2026-12-04T23:01:02.576Z",
+  "repository": "Planora",
+  "repositoryId": "ceb16e65-59f0-4d91-b815-35b2c469abae",
+  "dataset": "repository-evaluation-clean.json",
+  "questionCount": 15,
+  "labelCount": 41,
+  "k": 5,
+  "configuration": {
+    "rerankerEnabled": true,
+    "rerankerConfigured": false,
+    "intentRankingSupported": true
+  },
+  "experiments": {
+    "A: baseline": {
+      "summary": {
+        "questionCount": 15,
+        "scoredQuestionCount": 15,
+        "recallAtK": 0.5222222222222223,
+        "precisionAtK": 0.29333333333333333,
+        "precisionAtReturned": 0.49666666666666676,
+        "meanReciprocalRank": 0.7555555555555556,
+        "hitRateAtK": 0.8666666666666667,
+        "ndcgAtK": 0.559250908369786,
+        "meanRetrievalLatencyMs": 464.5918933333333,
+        "p50RetrievalLatencyMs": 297.6094,
+        "p95RetrievalLatencyMs": 2076.2514,
+        "answerFaithfulness": {
+          "status": "manual_review_required",
+          "score": null
+        },
+        "citationAccuracy": {
+          "status": "manual_review_required",
+          "score": null
+        }
+      },
+      "results": [
+        {
+          "id": "PLAN-01",
+          "question": "How does the React frontend maintain authentication state and expose it to components?",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/auth.controllers.js",
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/pages/Login.jsx",
+            "pm-frontend/src/pages/Register.jsx",
+            "pm-frontend/src/components/ProjectShareButton.jsx"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.2,
+          "reciprocalRank": 0.5,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6309297535714575,
+          "latencyMs": 2076.2514
+        },
+        {
+          "id": "PLAN-02",
+          "question": "How does the frontend retrieve a Firebase ID token and attach it to outgoing API requests?",
+          "relevantFiles": [
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 554.4329
+        },
+        {
+          "id": "PLAN-03",
+          "question": "Trace the complete Firebase authentication flow from the React frontend through token verification in the Express backend.",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/routes/auth.routes.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "project-camp-backend/src/controllers/auth.controllers.js",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/routes/auth.routes.js",
+            "pm-frontend/src/api/client.js"
+          ],
+          "recallAtK": 0.8333333333333334,
+          "precisionAtK": 1,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 302.6235
+        },
+        {
+          "id": "PLAN-04",
+          "question": "How does the frontend protect routes and redirect unauthenticated users?",
+          "relevantFiles": [
+            "pm-frontend/src/App.jsx",
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/routes/auth.routes.js",
+            "project-camp-backend/src/routes/notification.routes.js",
+            "pm-frontend/package-lock.json"
+          ],
+          "recallAtK": 0,
+          "precisionAtK": 0,
+          "precisionAtReturned": 0,
+          "reciprocalRank": 0,
+          "hitAtK": 0,
+          "ndcgAtK": 0,
+          "latencyMs": 295.3321
+        },
+        {
+          "id": "PLAN-05",
+          "question": "How does the backend authenticate incoming requests and attach the authenticated user to the request object?",
+          "relevantFiles": [
+            "project-camp-backend/src/middlewares/auth.middleware.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/auth.controllers.js",
+            "project-camp-backend/src/socket/index.js",
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "recallAtK": 0,
+          "precisionAtK": 0,
+          "precisionAtReturned": 0,
+          "reciprocalRank": 0,
+          "hitAtK": 0,
+          "ndcgAtK": 0,
+          "latencyMs": 299.1953
+        },
+        {
+          "id": "PLAN-06",
+          "question": "How are project creation, retrieval, updating and deletion implemented in the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/routes/project.routes.js",
+            "project-camp-backend/src/models/project.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/PRD.md",
+            "pm-frontend/src/api/client.js"
+          ],
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.46927872602275644,
+          "latencyMs": 309.9614
+        },
+        {
+          "id": "PLAN-07",
+          "question": "How does the frontend display projects and allow users to open project details?",
+          "relevantFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/index.html",
+            "project-camp-backend/src/controllers/projectactivity.controllers.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 292.3714
+        },
+        {
+          "id": "PLAN-08",
+          "question": "How are tasks created, retrieved, updated and deleted through the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/routes/task.routes.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 545.0641
+        },
+        {
+          "id": "PLAN-09",
+          "question": "How does the frontend display task information and manage task status and priority?",
+          "relevantFiles": [
+            "pm-frontend/src/components/TaskRow.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/pages/Analytics.jsx",
+            "pm-frontend/src/components/TaskRow.jsx",
+            "pm-frontend/src/components/StatusRail.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 0.5,
+          "hitAtK": 1,
+          "ndcgAtK": 0.38685280723454163,
+          "latencyMs": 542.8599
+        },
+        {
+          "id": "PLAN-10",
+          "question": "How does the global search feature work from the frontend component to the backend controller?",
+          "relevantFiles": [
+            "pm-frontend/src/components/GlobalSearch.jsx",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "project-camp-backend/src/routes/search.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "pm-frontend/src/components/GlobalSearch.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 294.9678
+        },
+        {
+          "id": "PLAN-11",
+          "question": "How are notifications retrieved, displayed and marked as read?",
+          "relevantFiles": [
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "project-camp-backend/src/routes/notification.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/models/notification.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 287.4608
+        },
+        {
+          "id": "PLAN-12",
+          "question": "How does the application use Socket.IO to authenticate connections and emit real-time project events?",
+          "relevantFiles": [
+            "project-camp-backend/src/socket/index.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/socket/index.js",
+            "project-camp-backend/src/index.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 293.7958
+        },
+        {
+          "id": "PLAN-13",
+          "question": "How does the AI assistant feature send prompts from the frontend and generate responses through the backend?",
+          "relevantFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "pm-frontend/src/components/ProjectAICopilot.jsx",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/routes/ai.routes.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/utils/api-response.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 297.6094
+        },
+        {
+          "id": "PLAN-14",
+          "question": "How does the application track user activity and calculate weekly activity statistics?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "project-camp-backend/src/routes/activity.routes.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/Analytics.jsx"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 292.6314
+        },
+        {
+          "id": "PLAN-15",
+          "question": "How are project members invited, added, removed and assigned roles?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/models/projectmember.models.js",
+            "project-camp-backend/src/routes/project.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/PRD.md",
+            "pm-frontend/src/pages/ProjectDetail.jsx",
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/controllers/projectactivity.controllers.js"
+          ],
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.25,
+          "reciprocalRank": 0.3333333333333333,
+          "hitAtK": 1,
+          "ndcgAtK": 0.23463936301137822,
+          "latencyMs": 284.3212
+        }
+      ]
+    },
+    "B: query expansion only": {
+      "summary": {
+        "questionCount": 15,
+        "scoredQuestionCount": 15,
+        "recallAtK": 0.6222222222222222,
+        "precisionAtK": 0.32000000000000006,
+        "precisionAtReturned": 0.5466666666666667,
+        "meanReciprocalRank": 0.9666666666666667,
+        "hitRateAtK": 1,
+        "ndcgAtK": 0.7070413618501445,
+        "meanRetrievalLatencyMs": 743.6225,
+        "p50RetrievalLatencyMs": 604.4521,
+        "p95RetrievalLatencyMs": 2491.5481,
+        "answerFaithfulness": {
+          "status": "manual_review_required",
+          "score": null
+        },
+        "citationAccuracy": {
+          "status": "manual_review_required",
+          "score": null
+        }
+      },
+      "results": [
+        {
+          "id": "PLAN-01",
+          "question": "How does the React frontend maintain authentication state and expose it to components?",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "project-camp-backend/src/controllers/auth.controllers.js",
+            "pm-frontend/src/pages/Login.jsx",
+            "pm-frontend/src/pages/Register.jsx",
+            "pm-frontend/src/pages/ForgotPassword.jsx"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.2,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 2167.1253
+        },
+        {
+          "id": "PLAN-02",
+          "question": "How does the frontend retrieve a Firebase ID token and attach it to outgoing API requests?",
+          "relevantFiles": [
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/api/client.js",
+            "pm-frontend/src/context/AuthContext.jsx",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 616.1731
+        },
+        {
+          "id": "PLAN-03",
+          "question": "Trace the complete Firebase authentication flow from the React frontend through token verification in the Express backend.",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/routes/auth.routes.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/controllers/auth.controllers.js",
+            "project-camp-backend/src/routes/auth.routes.js",
+            "pm-frontend/src/api/client.js"
+          ],
+          "recallAtK": 0.8333333333333334,
+          "precisionAtK": 1,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 2491.5481
+        },
+        {
+          "id": "PLAN-04",
+          "question": "How does the frontend protect routes and redirect unauthenticated users?",
+          "relevantFiles": [
+            "pm-frontend/src/App.jsx",
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/routes/auth.routes.js",
+            "pm-frontend/src/App.jsx",
+            "project-camp-backend/src/routes/notification.routes.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 0.5,
+          "hitAtK": 1,
+          "ndcgAtK": 0.38685280723454163,
+          "latencyMs": 604.4521
+        },
+        {
+          "id": "PLAN-05",
+          "question": "How does the backend authenticate incoming requests and attach the authenticated user to the request object?",
+          "relevantFiles": [
+            "project-camp-backend/src/middlewares/auth.middleware.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/controllers/auth.controllers.js",
+            "project-camp-backend/src/socket/index.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 607.911
+        },
+        {
+          "id": "PLAN-06",
+          "question": "How are project creation, retrieval, updating and deletion implemented in the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/routes/project.routes.js",
+            "project-camp-backend/src/models/project.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/controllers/task.controllers.js"
+          ],
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.46927872602275644,
+          "latencyMs": 872.5058
+        },
+        {
+          "id": "PLAN-07",
+          "question": "How does the frontend display projects and allow users to open project details?",
+          "relevantFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/index.html",
+            "project-camp-backend/src/controllers/projectactivity.controllers.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 534.3991
+        },
+        {
+          "id": "PLAN-08",
+          "question": "How are tasks created, retrieved, updated and deleted through the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/routes/task.routes.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 295.4542
+        },
+        {
+          "id": "PLAN-09",
+          "question": "How does the frontend display task information and manage task status and priority?",
+          "relevantFiles": [
+            "pm-frontend/src/components/TaskRow.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/components/TaskRow.jsx",
+            "pm-frontend/src/pages/Analytics.jsx",
+            "pm-frontend/src/components/StatusRail.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 855.4645
+        },
+        {
+          "id": "PLAN-10",
+          "question": "How does the global search feature work from the frontend component to the backend controller?",
+          "relevantFiles": [
+            "pm-frontend/src/components/GlobalSearch.jsx",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "project-camp-backend/src/routes/search.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "pm-frontend/src/components/GlobalSearch.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 301.9722
+        },
+        {
+          "id": "PLAN-11",
+          "question": "How are notifications retrieved, displayed and marked as read?",
+          "relevantFiles": [
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "project-camp-backend/src/routes/notification.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/models/notification.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 290.1663
+        },
+        {
+          "id": "PLAN-12",
+          "question": "How does the application use Socket.IO to authenticate connections and emit real-time project events?",
+          "relevantFiles": [
+            "project-camp-backend/src/socket/index.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/socket/index.js",
+            "project-camp-backend/src/index.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 323.9031
+        },
+        {
+          "id": "PLAN-13",
+          "question": "How does the AI assistant feature send prompts from the frontend and generate responses through the backend?",
+          "relevantFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "pm-frontend/src/components/ProjectAICopilot.jsx",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/routes/ai.routes.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/utils/api-response.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 296.1981
+        },
+        {
+          "id": "PLAN-14",
+          "question": "How does the application track user activity and calculate weekly activity statistics?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "project-camp-backend/src/routes/activity.routes.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/Analytics.jsx"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 287.6765
+        },
+        {
+          "id": "PLAN-15",
+          "question": "How are project members invited, added, removed and assigned roles?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/models/projectmember.models.js",
+            "project-camp-backend/src/routes/project.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "pm-frontend/src/pages/ProjectDetail.jsx",
+            "project-camp-backend/src/controllers/projectactivity.controllers.js"
+          ],
+          "recallAtK": 0.3333333333333333,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.46927872602275644,
+          "latencyMs": 609.3881
+        }
+      ]
+    },
+    "C: intent ranking only": {
+      "summary": {
+        "questionCount": 15,
+        "scoredQuestionCount": 15,
+        "recallAtK": 0.7,
+        "precisionAtK": 0.36000000000000004,
+        "precisionAtReturned": 0.6577777777777778,
+        "meanReciprocalRank": 0.9666666666666667,
+        "hitRateAtK": 1,
+        "ndcgAtK": 0.772309137127896,
+        "meanRetrievalLatencyMs": 311.54372,
+        "p50RetrievalLatencyMs": 294.8926,
+        "p95RetrievalLatencyMs": 546.8085,
+        "answerFaithfulness": {
+          "status": "manual_review_required",
+          "score": null
+        },
+        "citationAccuracy": {
+          "status": "manual_review_required",
+          "score": null
+        }
+      },
+      "results": [
+        {
+          "id": "PLAN-01",
+          "question": "How does the React frontend maintain authentication state and expose it to components?",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/pages/Login.jsx",
+            "pm-frontend/src/pages/Register.jsx"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 307.0699
+        },
+        {
+          "id": "PLAN-02",
+          "question": "How does the frontend retrieve a Firebase ID token and attach it to outgoing API requests?",
+          "relevantFiles": [
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/api/client.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 0.5,
+          "hitAtK": 1,
+          "ndcgAtK": 0.38685280723454163,
+          "latencyMs": 298.2002
+        },
+        {
+          "id": "PLAN-03",
+          "question": "Trace the complete Firebase authentication flow from the React frontend through token verification in the Express backend.",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/routes/auth.routes.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "pm-frontend/src/api/client.js",
+            "pm-frontend/src/firebase.js",
+            "project-camp-backend/src/routes/auth.routes.js"
+          ],
+          "recallAtK": 0.8333333333333334,
+          "precisionAtK": 1,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 298.9908
+        },
+        {
+          "id": "PLAN-04",
+          "question": "How does the frontend protect routes and redirect unauthenticated users?",
+          "relevantFiles": [
+            "pm-frontend/src/App.jsx",
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/App.jsx",
+            "pm-frontend/package-lock.json",
+            "pm-frontend/src/pages/NotFound.jsx",
+            "README.md",
+            "pm-frontend/src/api/client.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.2,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 294.8098
+        },
+        {
+          "id": "PLAN-05",
+          "question": "How does the backend authenticate incoming requests and attach the authenticated user to the request object?",
+          "relevantFiles": [
+            "project-camp-backend/src/middlewares/auth.middleware.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/middlewares/validator.middleware.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 299.0319
+        },
+        {
+          "id": "PLAN-06",
+          "question": "How are project creation, retrieval, updating and deletion implemented in the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/routes/project.routes.js",
+            "project-camp-backend/src/models/project.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/routes/project.routes.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 546.8085
+        },
+        {
+          "id": "PLAN-07",
+          "question": "How does the frontend display projects and allow users to open project details?",
+          "relevantFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/index.html",
+            "project-camp-backend/src/controllers/projectactivity.controllers.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 294.8926
+        },
+        {
+          "id": "PLAN-08",
+          "question": "How are tasks created, retrieved, updated and deleted through the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/routes/task.routes.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 289.1193
+        },
+        {
+          "id": "PLAN-09",
+          "question": "How does the frontend display task information and manage task status and priority?",
+          "relevantFiles": [
+            "pm-frontend/src/components/TaskRow.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/components/TaskRow.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx",
+            "pm-frontend/src/components/StatusRail.jsx"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 298.0414
+        },
+        {
+          "id": "PLAN-10",
+          "question": "How does the global search feature work from the frontend component to the backend controller?",
+          "relevantFiles": [
+            "pm-frontend/src/components/GlobalSearch.jsx",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "project-camp-backend/src/routes/search.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "pm-frontend/src/components/GlobalSearch.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 285.9035
+        },
+        {
+          "id": "PLAN-11",
+          "question": "How are notifications retrieved, displayed and marked as read?",
+          "relevantFiles": [
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "project-camp-backend/src/routes/notification.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/models/notification.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 292.2645
+        },
+        {
+          "id": "PLAN-12",
+          "question": "How does the application use Socket.IO to authenticate connections and emit real-time project events?",
+          "relevantFiles": [
+            "project-camp-backend/src/socket/index.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/socket/index.js",
+            "project-camp-backend/src/index.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 298.9119
+        },
+        {
+          "id": "PLAN-13",
+          "question": "How does the AI assistant feature send prompts from the frontend and generate responses through the backend?",
+          "relevantFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "pm-frontend/src/components/ProjectAICopilot.jsx",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/routes/ai.routes.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/utils/api-response.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 293.3011
+        },
+        {
+          "id": "PLAN-14",
+          "question": "How does the application track user activity and calculate weekly activity statistics?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "project-camp-backend/src/routes/activity.routes.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/Analytics.jsx"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 286.0102
+        },
+        {
+          "id": "PLAN-15",
+          "question": "How are project members invited, added, removed and assigned roles?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/models/projectmember.models.js",
+            "project-camp-backend/src/routes/project.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/models/projectmember.models.js",
+            "project-camp-backend/src/controllers/project.controllers.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 289.8002
+        }
+      ]
+    },
+    "D: query expansion + intent ranking": {
+      "summary": {
+        "questionCount": 15,
+        "scoredQuestionCount": 15,
+        "recallAtK": 0.7333333333333333,
+        "precisionAtK": 0.3733333333333334,
+        "precisionAtReturned": 0.6888888888888888,
+        "meanReciprocalRank": 0.9666666666666667,
+        "hitRateAtK": 1,
+        "ndcgAtK": 0.7927473768867445,
+        "meanRetrievalLatencyMs": 512.9266066666667,
+        "p50RetrievalLatencyMs": 357.9945,
+        "p95RetrievalLatencyMs": 1108.4505,
+        "answerFaithfulness": {
+          "status": "manual_review_required",
+          "score": null
+        },
+        "citationAccuracy": {
+          "status": "manual_review_required",
+          "score": null
+        }
+      },
+      "results": [
+        {
+          "id": "PLAN-01",
+          "question": "How does the React frontend maintain authentication state and expose it to components?",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/api/client.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 1108.4505
+        },
+        {
+          "id": "PLAN-02",
+          "question": "How does the frontend retrieve a Firebase ID token and attach it to outgoing API requests?",
+          "relevantFiles": [
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/api/client.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 0.5,
+          "hitAtK": 1,
+          "ndcgAtK": 0.38685280723454163,
+          "latencyMs": 619.2167
+        },
+        {
+          "id": "PLAN-03",
+          "question": "Trace the complete Firebase authentication flow from the React frontend through token verification in the Express backend.",
+          "relevantFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/firebase.js",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/routes/auth.routes.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/routes/auth.routes.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "recallAtK": 0.8333333333333334,
+          "precisionAtK": 1,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 768.9833
+        },
+        {
+          "id": "PLAN-04",
+          "question": "How does the frontend protect routes and redirect unauthenticated users?",
+          "relevantFiles": [
+            "pm-frontend/src/App.jsx",
+            "pm-frontend/src/context/AuthContext.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/context/AuthContext.jsx",
+            "pm-frontend/src/App.jsx",
+            "pm-frontend/package-lock.json",
+            "pm-frontend/src/pages/NotFound.jsx"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 370.7541
+        },
+        {
+          "id": "PLAN-05",
+          "question": "How does the backend authenticate incoming requests and attach the authenticated user to the request object?",
+          "relevantFiles": [
+            "project-camp-backend/src/middlewares/auth.middleware.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/middlewares/auth.middleware.js",
+            "project-camp-backend/src/middlewares/validator.middleware.js",
+            "project-camp-backend/src/controllers/auth.controllers.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 357.9945
+        },
+        {
+          "id": "PLAN-06",
+          "question": "How are project creation, retrieval, updating and deletion implemented in the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/routes/project.routes.js",
+            "project-camp-backend/src/models/project.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/routes/project.routes.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 908.676
+        },
+        {
+          "id": "PLAN-07",
+          "question": "How does the frontend display projects and allow users to open project details?",
+          "relevantFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/pages/Dashboard.jsx",
+            "pm-frontend/index.html",
+            "project-camp-backend/src/controllers/projectactivity.controllers.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.3333333333333333,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6131471927654584,
+          "latencyMs": 312.8286
+        },
+        {
+          "id": "PLAN-08",
+          "question": "How are tasks created, retrieved, updated and deleted through the backend?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/routes/task.routes.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "project-camp-backend/src/models/task.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 303.1289
+        },
+        {
+          "id": "PLAN-09",
+          "question": "How does the frontend display task information and manage task status and priority?",
+          "relevantFiles": [
+            "pm-frontend/src/components/TaskRow.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/components/TaskRow.jsx",
+            "project-camp-backend/src/controllers/task.controllers.js",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.9197207891481876,
+          "latencyMs": 844.8312
+        },
+        {
+          "id": "PLAN-10",
+          "question": "How does the global search feature work from the frontend component to the backend controller?",
+          "relevantFiles": [
+            "pm-frontend/src/components/GlobalSearch.jsx",
+            "pm-frontend/src/api/client.js",
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "project-camp-backend/src/routes/search.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/search.controllers.js",
+            "pm-frontend/src/components/GlobalSearch.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 298.7623
+        },
+        {
+          "id": "PLAN-11",
+          "question": "How are notifications retrieved, displayed and marked as read?",
+          "relevantFiles": [
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "project-camp-backend/src/routes/notification.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/notification.controllers.js",
+            "pm-frontend/src/components/NotificationBell.jsx",
+            "project-camp-backend/src/models/notification.models.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 289.2856
+        },
+        {
+          "id": "PLAN-12",
+          "question": "How does the application use Socket.IO to authenticate connections and emit real-time project events?",
+          "relevantFiles": [
+            "project-camp-backend/src/socket/index.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/socket/index.js",
+            "project-camp-backend/src/index.js"
+          ],
+          "recallAtK": 1,
+          "precisionAtK": 0.2,
+          "precisionAtReturned": 0.5,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 1,
+          "latencyMs": 292.8213
+        },
+        {
+          "id": "PLAN-13",
+          "question": "How does the AI assistant feature send prompts from the frontend and generate responses through the backend?",
+          "relevantFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "pm-frontend/src/components/ProjectAICopilot.jsx",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/routes/ai.routes.js"
+          ],
+          "retrievedFiles": [
+            "pm-frontend/src/lib/ai.js",
+            "project-camp-backend/src/controllers/ai.controllers.js",
+            "project-camp-backend/src/utils/api-response.js"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 295.528
+        },
+        {
+          "id": "PLAN-14",
+          "question": "How does the application track user activity and calculate weekly activity statistics?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "project-camp-backend/src/routes/activity.routes.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/Analytics.jsx"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/controllers/activity.controllers.js",
+            "pm-frontend/src/components/ActivityStatistics.jsx",
+            "pm-frontend/src/pages/ProjectDetail.jsx"
+          ],
+          "recallAtK": 0.5,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 0.6666666666666666,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.6366824387328317,
+          "latencyMs": 295.2629
+        },
+        {
+          "id": "PLAN-15",
+          "question": "How are project members invited, added, removed and assigned roles?",
+          "relevantFiles": [
+            "project-camp-backend/src/controllers/project.controllers.js",
+            "project-camp-backend/src/models/projectmember.models.js",
+            "project-camp-backend/src/routes/project.routes.js"
+          ],
+          "retrievedFiles": [
+            "project-camp-backend/src/models/projectmember.models.js",
+            "project-camp-backend/src/controllers/project.controllers.js"
+          ],
+          "recallAtK": 0.6666666666666666,
+          "precisionAtK": 0.4,
+          "precisionAtReturned": 1,
+          "reciprocalRank": 1,
+          "hitAtK": 1,
+          "ndcgAtK": 0.7653606369886217,
+          "latencyMs": 627.3752
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "queryExpansionOnly": {
+      "recallAtKDelta": 0.09999999999999998,
+      "precisionAtKDelta": 0.026666666666666727,
+      "precisionAtReturnedDelta": 0.04999999999999999,
+      "mrrDelta": 0.21111111111111103,
+      "hitRateAtKDelta": 0.1333333333333333,
+      "ndcgAtKDelta": 0.14779045348035857,
+      "meanLatencyDeltaMs": 279.03060666666664,
+      "p95LatencyDeltaMs": 415.2966999999999
+    },
+    "intentRankingOnly": {
+      "recallAtKDelta": 0.1777777777777777,
+      "precisionAtKDelta": 0.06666666666666671,
+      "precisionAtReturnedDelta": 0.16111111111111104,
+      "mrrDelta": 0.21111111111111103,
+      "hitRateAtKDelta": 0.1333333333333333,
+      "ndcgAtKDelta": 0.21305822875810998,
+      "meanLatencyDeltaMs": -153.0481733333333,
+      "p95LatencyDeltaMs": -1529.4429
+    },
+    "phase10Combined": {
+      "recallAtKDelta": 0.21111111111111103,
+      "precisionAtKDelta": 0.08000000000000007,
+      "precisionAtReturnedDelta": 0.19222222222222202,
+      "mrrDelta": 0.21111111111111103,
+      "hitRateAtKDelta": 0.1333333333333333,
+      "ndcgAtKDelta": 0.2334964685169585,
+      "meanLatencyDeltaMs": 48.334713333333355,
+      "p95LatencyDeltaMs": -967.8009000000002
+    },
+    "combinedVsQueryExpansion": {
+      "recallAtKDelta": 0.11111111111111105,
+      "precisionAtKDelta": 0.053333333333333344,
+      "precisionAtReturnedDelta": 0.14222222222222203,
+      "mrrDelta": 0,
+      "hitRateAtKDelta": 0,
+      "ndcgAtKDelta": 0.08570601503659991,
+      "meanLatencyDeltaMs": -230.6958933333333,
+      "p95LatencyDeltaMs": -1383.0976
+    }
+  },
+  "datasetValidation": {
+    "valid": true,
+    "questionCount": 15,
+    "labelCount": 41
+  },
+  "manualReview": {
+    "answerFaithfulness": "Not automatically scored; review generated answers against source evidence.",
+    "citationAccuracy": "Retrieval evaluation does not generate answers. Use answer evaluation and manual review for semantic correctness and citation provenance."
+  }
+}

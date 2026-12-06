@@ -1,0 +1,41 @@
+{
+  "name": "devmind-ai-server",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "worker": "node src/worker.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node src/db/run-migrations.js",
+    "test": "node --test tests/*.test.js",
+    "evaluate": "node scripts/evaluate-retrieval.js",
+    "evaluate:prepare": "node scripts/prepare-evaluation-dataset.js",
+    "evaluate:smoke": "node scripts/evaluate-repository-smoke.js",
+    "evaluate:answers": "node scripts/evaluate-answers.js",
+    "diagnose:db": "node scripts/diagnose-db.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.30.0",
+    "axios": "^1.20.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.23.1",
+    "pino": "^9.7.0",
+    "zod": "^4.1.12",
+    "@babel/parser": "^7.28.5",
+    "firebase-admin": "^13.5.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  }
+}

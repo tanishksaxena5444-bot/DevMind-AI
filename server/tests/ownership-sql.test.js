@@ -1,0 +1,5 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const fs=require('node:fs');const path=require('node:path');
+const root=path.join(__dirname,'..','src','controllers');
+test('repository and conversation controllers scope reads and writes to the authenticated owner',()=>{const repository=fs.readFileSync(path.join(root,'repositories.js'),'utf8');const ai=fs.readFileSync(path.join(root,'ai.js'),'utf8');const conversations=fs.readFileSync(path.join(root,'conversations.js'),'utf8');assert.match(repository,/WHERE (?:r\.)?owner_id=\$1/);assert.match(ai,/WHERE id=\$1 AND owner_id=\$2/);assert.match(conversations,/WHERE c\.owner_id=\$1/);assert.match(conversations,/c\.owner_id=\$2/);});
+test('answer feedback validates assistant message ownership before insertion',()=>{const source=fs.readFileSync(path.join(root,'conversations.js'),'utf8');assert.ok(source.includes("JOIN conversations c ON c.id=m.conversation_id WHERE m.id=$1 AND c.owner_id=$2 AND m.role=\\'assistant\\'"));});

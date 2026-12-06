@@ -1,0 +1,11 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:10 12 22;--panel:19 22 38;--line:255 255 255;--tx:232 234 246;--mu:138 145 176}
+.light{--bg:246 247 251;--panel:255 255 255;--line:0 0 0;--tx:18 20 38;--mu:98 105 132}
+body{@apply bg-bg text-tx antialiased font-sans}
+.glass{background:rgb(var(--panel)/.65);backdrop-filter:blur(16px);border:1px solid rgb(var(--line)/.08)}
+.grad{background:linear-gradient(135deg,#7c5cff,#3b82f6)}
+.gtext{background:linear-gradient(120deg,#b4a1ff,#6aa8ff);-webkit-background-clip:text;color:transparent}
+.glow{box-shadow:0 0 0 1px rgb(124 92 255/.35),0 10px 40px -10px rgb(124 92 255/.5)}
+.tk-k{color:#c4a8ff}.tk-s{color:#7ee0a8}.tk-c{color:#6b7394;font-style:italic}.tk-n{color:#ffb86b}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid #7c5cff;outline-offset:2px}

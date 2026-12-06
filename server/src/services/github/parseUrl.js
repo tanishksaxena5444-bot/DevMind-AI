@@ -1,0 +1,2 @@
+function parseGithubUrl(value){let u;try{u=new URL(value)}catch{throw Object.assign(new Error('Enter a valid GitHub repository URL.'),{status:400})}const p=u.pathname.split('/').filter(Boolean);if(u.protocol!=='https:'||u.hostname!=='github.com'||p.length!==2)throw Object.assign(new Error('Use a URL like https://github.com/owner/repository.'),{status:400});return p.map(x=>x.replace(/\.git$/,''))}
+module.exports={parseGithubUrl};

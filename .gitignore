@@ -1,0 +1,20 @@
+node_modules/
+**/node_modules/
+.env
+**/.env
+dist/
+**/dist/
+coverage/
+.DS_Store
+*.log
+
+# Firebase Admin service-account credentials
+**/firebase-service-account*.json
+**/*service-account*.json
+
+# Repository-specific evaluation artifacts (generated locally)
+server/evaluation/repository-evaluation-template.json
+server/evaluation/repository-evaluation.json
+server/evaluation/repository-smoke-report.json
+server/evaluation/report.json
+server/evaluation/answer-report.json

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "DM-01",
+    "question": "How are API routes registered?",
+    "relevantFiles": [
+      "server/src/routes/index.js"
+    ]
+  },
+  {
+    "id": "DM-02",
+    "question": "Where is Express middleware configured?",
+    "relevantFiles": [
+      "server/src/app.js"
+    ]
+  },
+  {
+    "id": "DM-03",
+    "question": "How are errors returned to clients?",
+    "relevantFiles": [
+      "server/src/middleware/errors.js"
+    ]
+  },
+  {
+    "id": "DM-04",
+    "question": "How is Firebase Authentication verified by the backend?",
+    "relevantFiles": [
+      "server/src/middleware/auth.js"
+    ]
+  },
+  {
+    "id": "DM-05",
+    "question": "Where are request bodies validated?",
+    "relevantFiles": [
+      "server/src/middleware/validate.js",
+      "server/src/validators/index.js"
+    ]
+  },
+  {
+    "id": "DM-06",
+    "question": "Where is environment configuration validated?",
+    "relevantFiles": [
+      "server/src/config/env.js"
+    ]
+  },
+  {
+    "id": "DM-07",
+    "question": "How is the PostgreSQL connection pool created?",
+    "relevantFiles": [
+      "server/src/db/index.js"
+    ]
+  },
+  {
+    "id": "DM-08",
+    "question": "Where are database migrations listed and applied?",
+    "relevantFiles": [
+      "server/src/db/migrate.js"
+    ]
+  },
+  {
+    "id": "DM-09",
+    "question": "What is the database schema for users and repositories?",
+    "relevantFiles": [
+      "server/src/db/schema.js",
+      "server/drizzle/0001_init.sql"
+    ]
+  },
+  {
+    "id": "DM-10",
+    "question": "How does the persistent indexing queue avoid duplicate jobs?",
+    "relevantFiles": [
+      "server/src/services/indexing/queue.js",
+      "server/drizzle/0003_persistent_index_jobs.sql"
+    ]
+  },
+  {
+    "id": "DM-11",
+    "question": "How does the worker claim jobs safely?",
+    "relevantFiles": [
+      "server/src/services/indexing/worker.js"
+    ]
+  },
+  {
+    "id": "DM-12",
+    "question": "How does the worker retry failed indexing jobs?",
+    "relevantFiles": [
+      "server/src/services/indexing/worker.js"
+    ]
+  },
+  {
+    "id": "DM-13",
+    "question": "How can an indexing job be cancelled?",
+    "relevantFiles": [
+      "server/src/controllers/repositories.js",
+      "server/src/services/indexing/queue.js"
+    ]
+  },
+  {
+    "id": "DM-14",
+    "question": "Where is GitHub repository metadata fetched?",
+    "relevantFiles": [
+      "server/src/services/github/client.js"
+    ]
+  },
+  {
+    "id": "DM-15",
+    "question": "How are GitHub repository URLs parsed?",
+    "relevantFiles": [
+      "server/src/services/github/parseUrl.js"
+    ]
+  },
+  {
+    "id": "DM-16",
+    "question": "How does the indexer handle truncated GitHub trees?",
+    "relevantFiles": [
+      "server/src/services/github/client.js",
+      "server/src/services/indexing/indexer.js"
+    ]
+  },
+  {
+    "id": "DM-17",
+    "question": "How are code chunks generated from source files?",
+    "relevantFiles": [
+      "server/src/services/indexing/chunker.js"
+    ]
+  },
+  {
+    "id": "DM-18",
+    "question": "How are imports extracted into relationships?",
+    "relevantFiles": [
+      "server/src/services/indexing/chunker.js"
+    ]
+  },
+  {
+    "id": "DM-19",
+    "question": "How are embeddings generated using Ollama?",
+    "relevantFiles": [
+      "server/src/services/ai/ollama.js"
+    ]
+  },
+  {
+    "id": "DM-20",
+    "question": "How are code chunks saved transactionally?",
+    "relevantFiles": [
+      "server/src/services/indexing/indexer.js"
+    ]
+  },
+  {
+    "id": "DM-21",
+    "question": "Where is SHA-based incremental indexing implemented?",
+    "relevantFiles": [
+      "server/src/services/indexing/indexer.js"
+    ]
+  },
+  {
+    "id": "DM-22",
+    "question": "How are deleted repository files reconciled?",
+    "relevantFiles": [
+      "server/src/services/indexing/indexer.js"
+    ]
+  },
+  {
+    "id": "DM-23",
+    "question": "How does vector similarity search work?",
+    "relevantFiles": [
+      "server/src/services/search/retrieval.js"
+    ]
+  },
+  {
+    "id": "DM-24",
+    "question": "How does full-text search contribute to retrieval?",
+    "relevantFiles": [
+      "server/src/services/search/retrieval.js"
+    ]
+  },
+  {
+    "id": "DM-25",
+    "question": "Where is reciprocal rank fusion implemented?",
+    "relevantFiles": [
+      "server/src/services/search/rank.js"
+    ]
+  },
+  {
+    "id": "DM-26",
+    "question": "How is the optional reranker called?",
+    "relevantFiles": [
+      "server/src/services/search/reranker.js"
+    ]
+  },
+  {
+    "id": "DM-27",
+    "question": "How is RAG retrieval evaluated with Recall and MRR?",
+    "relevantFiles": [
+      "server/src/services/search/evaluation.js"
+    ]
+  },
+  {
+    "id": "DM-28",
+    "question": "How is the evaluation command executed?",
+    "relevantFiles": [
+      "server/scripts/evaluate-retrieval.js",
+      "server/package.json"
+    ]
+  },
+  {
+    "id": "DM-29",
+    "question": "How does the AI build repository context prompts?",
+    "relevantFiles": [
+      "server/src/controllers/ai.js"
+    ]
+  },
+  {
+    "id": "DM-30",
+    "question": "How does the AI endpoint stream responses?",
+    "relevantFiles": [
+      "server/src/controllers/ai.js"
+    ]
+  },
+  {
+    "id": "DM-31",
+    "question": "How does Gemini generate responses?",
+    "relevantFiles": [
+      "server/src/services/ai/gemini.js"
+    ]
+  },
+  {
+    "id": "DM-32",
+    "question": "How does Ollama stream generated tokens?",
+    "relevantFiles": [
+      "server/src/services/ai/ollama.js"
+    ]
+  },
+  {
+    "id": "DM-33",
+    "question": "Where is fallback from Gemini to Ollama handled?",
+    "relevantFiles": [
+      "server/src/controllers/ai.js",
+      "server/src/controllers/intelligence.js"
+    ]
+  },
+  {
+    "id": "DM-34",
+    "question": "How are chat conversations persisted?",
+    "relevantFiles": [
+      "server/src/controllers/ai.js",
+      "server/src/controllers/conversations.js"
+    ]
+  },
+  {
+    "id": "DM-35",
+    "question": "How is feedback associated with an answer?",
+    "relevantFiles": [
+      "server/src/controllers/conversations.js"
+    ]
+  },
+  {
+    "id": "DM-36",
+    "question": "How does the PR reviewer retrieve a GitHub diff?",
+    "relevantFiles": [
+      "server/src/controllers/intelligence.js"
+    ]
+  },
+  {
+    "id": "DM-37",
+    "question": "How does the debugging assistant find related code?",
+    "relevantFiles": [
+      "server/src/controllers/intelligence.js",
+      "server/src/services/search/retrieval.js"
+    ]
+  },
+  {
+    "id": "DM-38",
+    "question": "How is repository architecture data assembled?",
+    "relevantFiles": [
+      "server/src/controllers/intelligence.js",
+      "server/drizzle/0004_code_intelligence_metadata.sql"
+    ]
+  },
+  {
+    "id": "DM-39",
+    "question": "How does documentation generation ground output in source?",
+    "relevantFiles": [
+      "server/src/controllers/intelligence.js"
+    ]
+  },
+  {
+    "id": "DM-40",
+    "question": "How are AI provider statuses exposed without API keys?",
+    "relevantFiles": [
+      "server/src/controllers/intelligence.js"
+    ]
+  },
+  {
+    "id": "DM-41",
+    "question": "How is CORS and rate limiting configured?",
+    "relevantFiles": [
+      "server/src/app.js"
+    ]
+  },
+  {
+    "id": "DM-42",
+    "question": "Where is the server started and shut down?",
+    "relevantFiles": [
+      "server/src/server.js"
+    ]
+  },
+  {
+    "id": "DM-43",
+    "question": "How does the standalone indexing worker start?",
+    "relevantFiles": [
+      "server/src/worker.js"
+    ]
+  },
+  {
+    "id": "DM-44",
+    "question": "How does the React application define routes?",
+    "relevantFiles": [
+      "client/src/App.jsx"
+    ]
+  },
+  {
+    "id": "DM-45",
+    "question": "Where is the repository context managed in React?",
+    "relevantFiles": [
+      "client/src/context/RepositoryContext.jsx"
+    ]
+  },
+  {
+    "id": "DM-46",
+    "question": "Where is the API client configured?",
+    "relevantFiles": [
+      "client/src/services/api.js"
+    ]
+  },
+  {
+    "id": "DM-47",
+    "question": "How is the AI chat page implemented?",
+    "relevantFiles": [
+      "client/src/pages/Chat.jsx"
+    ]
+  },
+  {
+    "id": "DM-48",
+    "question": "Where is repository exploration rendered?",
+    "relevantFiles": [
+      "client/src/pages/Explorer.jsx"
+    ]
+  },
+  {
+    "id": "DM-49",
+    "question": "Where is the code intelligence UI wired to backend endpoints?",
+    "relevantFiles": [
+      "client/src/pages/Intelligence.jsx"
+    ]
+  },
+  {
+    "id": "DM-50",
+    "question": "How are model availability and connectivity tested in settings?",
+    "relevantFiles": [
+      "client/src/pages/Settings.jsx"
+    ]
+  }
+]
