@@ -1,5 +1,10 @@
+
 const { pool } = require('../../db');
-const { embedMany } = require('../ai/ollama');
+
+const {
+  embedMany,
+  getEmbeddingModel
+} = require('../ai/embeddings');
 
 const {
   reciprocalRankFusion,
@@ -46,6 +51,8 @@ function validateSearchEmbedding(embedding) {
 }
 
 async function expandRelatedFiles(repositoryId, primaryRows) {
+  const embeddingModel = getEmbeddingModel();
+
   const seedFiles = [
     ...new Set(primaryRows.slice(0, 8).map(row => row.file_path))
   ];
@@ -62,11 +69,14 @@ async function expandRelatedFiles(repositoryId, primaryRows) {
        ORDER BY source_file,target_specifier`,
       [repositoryId, seedFiles]
     ),
+
     pool.query(
       `SELECT DISTINCT file_path
        FROM code_chunks
-       WHERE repository_id=$1 AND is_stale=false`,
-      [repositoryId]
+       WHERE repository_id=$1
+         AND is_stale=false
+         AND embedding_model=$2`,
+      [repositoryId, embeddingModel]
     )
   ]);
 
@@ -95,10 +105,11 @@ async function expandRelatedFiles(repositoryId, primaryRows) {
      FROM code_chunks
      WHERE repository_id=$1
        AND is_stale=false
+       AND embedding_model=$3
        AND file_path=ANY($2::text[])
      ORDER BY file_path,start_line
      LIMIT 48`,
-    [repositoryId, targets]
+    [repositoryId, targets, embeddingModel]
   );
 
   return {
@@ -124,14 +135,12 @@ function mergeQueryResults(resultSets, limit) {
 
       current.rrf += 1 / (60 + index + 1);
 
-      // Preserve retrieval-method provenance.
       for (const source of row.sources || []) {
         if (!current.sources.includes(source)) {
           current.sources.push(source);
         }
       }
 
-      // Track which query retrieved this chunk.
       if (!current.querySources.includes(queryType)) {
         current.querySources.push(queryType);
       }
@@ -141,7 +150,6 @@ function mergeQueryResults(resultSets, limit) {
         Number(row.similarity || 0)
       );
 
-      // Keep the best rank across original and expanded queries.
       if (row.semanticRank != null) {
         current.semanticRank =
           current.semanticRank == null
@@ -179,11 +187,11 @@ async function retrieveForQuery(
   queryType,
   suppliedEmbedding
 ) {
+  const embeddingModel = getEmbeddingModel();
+
   const hints = extractCodeHints(query);
   const pathPatterns = buildPathPatterns(hints);
 
-  // Allows callers to supply a precomputed embedding.
-  // Direct callers without one retain the previous behavior.
   let embedding = suppliedEmbedding;
 
   if (!embedding) {
@@ -204,13 +212,15 @@ async function retrieveForQuery(
        WHERE repository_id=$2
          AND is_stale=false
          AND embedding IS NOT NULL
+         AND embedding_model=$4
        ORDER BY embedding <=> $1::vector
        LIMIT $3`,
-      [vector, repositoryId, candidateLimit]
+      [vector, repositoryId, candidateLimit, embeddingModel]
     ),
 
     pool.query(
       `WITH matches AS (
+
          SELECT id,
            ts_rank_cd(
              search_vector,
@@ -219,6 +229,7 @@ async function retrieveForQuery(
          FROM code_chunks
          WHERE repository_id=$2
            AND is_stale=false
+           AND embedding_model=$6
            AND search_vector @@ websearch_to_tsquery('english',$1)
 
          UNION ALL
@@ -227,6 +238,7 @@ async function retrieveForQuery(
          FROM code_chunks
          WHERE repository_id=$2
            AND is_stale=false
+           AND embedding_model=$6
            AND symbol_name IS NOT NULL
            AND lower(symbol_name)=ANY($4::text[])
 
@@ -236,7 +248,9 @@ async function retrieveForQuery(
          FROM code_chunks
          WHERE repository_id=$2
            AND is_stale=false
+           AND embedding_model=$6
            AND file_path ILIKE ANY($5::text[])
+
        ),
        ranked AS (
          SELECT id, MAX(score) AS score
@@ -247,6 +261,7 @@ async function retrieveForQuery(
          c.language,c.symbol_name,c.symbol_type,ranked.score
        FROM ranked
        JOIN code_chunks c ON c.id=ranked.id
+       WHERE c.embedding_model=$6
        ORDER BY ranked.score DESC
        LIMIT $3`,
       [
@@ -254,7 +269,8 @@ async function retrieveForQuery(
         repositoryId,
         candidateLimit,
         hints.map(value => value.toLowerCase()),
-        pathPatterns
+        pathPatterns,
+        embeddingModel
       ]
     )
   ]);
@@ -292,6 +308,8 @@ async function searchCode(
 
   if (!query) return [];
 
+  const embeddingModel = getEmbeddingModel();
+
   const take = Math.max(
     1,
     Math.min(Number(limit) || 6, 20)
@@ -302,8 +320,6 @@ async function searchCode(
     Math.max(take * 6, 30)
   );
 
-  // Keep classification available for retrieval coverage even when optional
-  // intent score adjustments are disabled.
   const detectedIntent = detectQueryIntent(query);
   const queryIntent = useIntentRanking ? detectedIntent : null;
 
@@ -325,14 +341,10 @@ async function searchCode(
     });
   }
 
-  // Cross-layer authentication needs independent retrieval signals for both
-  // sides of the flow. Ranking alone cannot recover a file absent from the
-  // candidate pool, so retrieve targeted frontend and backend variants too.
   if (detectedIntent === 'cross_layer_auth' && useQueryExpansion) {
     queries.push(...buildCrossLayerQueries(query));
   }
 
-  // Generate all query embeddings in one batch.
   const embeddings = await embedMany(
     queries.map(item => item.query)
   );
@@ -409,8 +421,8 @@ async function searchCode(
   }
 
   let candidates = [...unique.values()];
+
   // Ensure project route definitions are available for project CRUD queries.
-  // Semantic and keyword retrieval may otherwise miss this file.
   if (useIntentRanking && detectedIntent === 'project_crud') {
     const routeResult = await pool.query(
       `SELECT
@@ -426,6 +438,7 @@ async function searchCode(
        FROM code_chunks
        WHERE repository_id = $1
          AND is_stale = false
+         AND embedding_model = $2
          AND file_path ILIKE '%/routes/project.routes.js'
        ORDER BY
          CASE
@@ -438,7 +451,7 @@ async function searchCode(
          END,
          start_line
        LIMIT 3`,
-      [repositoryId]
+      [repositoryId, embeddingModel]
     );
 
     const existingIds = new Set(
@@ -463,6 +476,7 @@ async function searchCode(
       routeResult.rows.length
     );
   }
+
   // Relationship expansion is optional and disabled by default.
   if (expandRelationships && candidates.length) {
     const related = await expandRelatedFiles(
@@ -482,16 +496,10 @@ async function searchCode(
     ? await rerank(query, candidates)
     : candidates;
 
-  // Apply small, intent-specific evidence adjustments after reranking so
-  // the external reranker cannot erase explicit frontend/backend context.
   const ranked = rankByQueryIntent(reranked, queryIntent);
 
-  // Keep directly retrieved evidence ahead of relationship-only
-  // context while preserving the order within each group.
   const prioritized = prioritizeDirectCandidates(ranked);
 
-  // Temporary PLAN-06 diagnostic: determine whether the project routes file
-  // reaches the selector or is being lost earlier in candidate retrieval.
   if (detectedIntent === 'project_crud') {
     const normalizedPath = row =>
       String(row?.file_path || '')
