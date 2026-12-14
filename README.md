@@ -2,6 +2,12 @@
 
 **Repository-aware engineering intelligence** — connect a GitHub repository, index its code, search across semantic and lexical signals, and ask grounded questions with source citations. DevMind keeps the existing React + Express + PostgreSQL/pgvector + Gemini/Ollama architecture.
 
+## 🚀 Live Demo
+
+- **Frontend:** [DevMind AI](https://dev-mind-ai-chi.vercel.app)
+- **Backend API:** [Render API](https://devmind-ai-pcy6.onrender.com)
+- **API Health Check:** [Health Check](https://devmind-ai-pcy6.onrender.com/health)
+
 ## Capabilities
 
 - Firebase Authentication for account registration and login; repository, conversation, job, source-file, and feedback operations remain scoped to the authenticated DevMind user.
