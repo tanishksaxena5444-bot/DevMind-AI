@@ -4,10 +4,9 @@
 
 ## 🚀 Live Demo
 
-- **Frontend:** [DevMind AI](https://dev-mind-ai-chi.vercel.app)
-- **Backend API:** [Render API](https://devmind-ai-pcy6.onrender.com)
-- **API Health Check:** [Health Check](https://devmind-ai-pcy6.onrender.com/health)
-
+- **Frontend: https://dev-mind-ai-chi.vercel.app
+- **Backend API: https://devmind-ai-pcy6.onrender.com
+- 
 ## Capabilities
 
 - Firebase Authentication for account registration and login; repository, conversation, job, source-file, and feedback operations remain scoped to the authenticated DevMind user.
