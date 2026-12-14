@@ -4,8 +4,8 @@
 
 ## 🚀 Live Demo
 
-- **Frontend: https://dev-mind-ai-chi.vercel.app
-- **Backend API: https://devmind-ai-pcy6.onrender.com
+- Frontend: https://dev-mind-ai-chi.vercel.app
+- Backend API: https://devmind-ai-pcy6.onrender.com
 
 ## Capabilities
 
